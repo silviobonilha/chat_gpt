@@ -12,7 +12,8 @@
         }
 
         body {
-            background-color: #f4f7f6; /*branco acinzentado muito claro     */
+            background-color: #000000; /* Fundo totalmente preto */
+            color: #ffffff; /* Caracteres brancos */
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -23,9 +24,10 @@
         }
 
         .container {
-            background-color: #ffffff; /* branco */
+            background-color: #121212; /* Preto acinzentado suave para o container */
+            border: 1px solid #2d2d2d;
             border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* preto com 8% transp */
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
             width: 100%;
             max-width: 650px;
             padding: 30px;
@@ -33,8 +35,8 @@
 
         /* Seção de Seleção de Conta na Parte Superior */
         .account-selector-box {
-            background-color: #e6f4ea; /*  verde muito claro */
-            border: 1px solid #cce8d8; /*  verde-pastel ou verde-menta */
+            background-color: #16261b; /* Verde bem escuro de fundo */
+            border: 1px solid #3c8253; /* Borda verde bem clara */
             border-radius: 8px;
             padding: 12px 15px;
             margin-bottom: 25px;
@@ -46,7 +48,7 @@
         .account-selector-box label {
             font-size: 13px;
             font-weight: 600;
-            color: #137333;
+            color: #a3e6b8; /* Verde pastel bem claro */
             margin-bottom: 0;
         }
 
@@ -59,17 +61,38 @@
         .account-row select {
             flex: 1;
             padding: 8px;
-            border: 1px solid #a8dab5; /* verde-pastel ou verde-menta claro */
+            border: 1px solid #4a9e67;
             border-radius: 6px;
             font-size: 14px;
-            background-color: #fff;
+            background-color: #1e1e1e;
+            color: #ffffff;
             outline: none;
+        }
+
+        .new-account-input-row {
+            display: none; /* Oculto por padrão, aparece ao selecionar "outro" */
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px dashed #3c8253;
+        }
+
+        .new-account-input-row input {
+            padding: 8px;
+            border: 1px solid #4a9e67;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            outline: none;
+            width: 100%;
         }
 
         .btn-select-account {
             padding: 8px 14px;
-            background-color: #137333; /* verde escuro */
-            color: white;
+            background-color: #2ea05b; /* Verde claro vibrante para contraste */
+            color: #ffffff;
             border: none;
             border-radius: 6px;
             font-size: 14px;
@@ -79,17 +102,17 @@
         }
 
         .btn-select-account:hover {
-            background-color: #0b5123; /* verde-escuro */
+            background-color: #3cb86e;
         }
 
         .active-account-display {
             font-size: 12px;
-            color: #0b5123; /* verde escuro */
+            color: #a3e6b8; /* Verde pastel claro */
             font-style: italic;
         }
 
         h1 {
-            color: #10a37f; /* verde-azulado */
+            color: #58e2c2; /* Verde-azulado pastel bem claro */
             text-align: center;
             margin-top: 0;
             margin-bottom: 25px;
@@ -104,12 +127,12 @@
             display: block;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #333;
+            color: #e0e0e0; /* Branco suave */
         }
 
         .options-title {
             font-weight: 600;
-            color: #333;
+            color: #e0e0e0;
             margin-bottom: 12px;
         }
 
@@ -124,20 +147,21 @@
             display: flex;
             align-items: center;
             padding: 10px 14px;
-            border: 1px solid #e0e0e0;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
             border-radius: 8px;
             cursor: pointer;
             transition: background-color 0.2s, border-color 0.2s;
         }
 
         .option-card:hover {
-            background-color: #f9f9f9;
-            border-color: #10a37f;
+            background-color: #262626;
+            border-color: #58e2c2; /* Destaque em verde-azulado claro */
         }
 
         .option-card input[type="radio"] {
             margin-right: 12px;
-            accent-color: #10a37f;
+            accent-color: #58e2c2; /* Verde-azulado claro */
             width: 18px;
             height: 18px;
             cursor: pointer;
@@ -146,14 +170,14 @@
 
         .option-label {
             font-size: 14px;
-            color: #444;
+            color: #f0f0f0;
             cursor: pointer;
         }
 
         /* Caixa de Anexo de Imagem */
         .image-upload-box {
-            border: 1px dashed #10a37f;
-            background-color: #f7fcfa;
+            border: 1px dashed #58e2c2; /* Tracejado verde-azulado claro */
+            background-color: #0f1c18; /* Fundo escuro levemente esverdeado */
             border-radius: 8px;
             padding: 14px;
             margin-bottom: 25px;
@@ -169,27 +193,27 @@
 
         .image-upload-header label {
             margin-bottom: 0;
-            color: #0e8e6e;
+            color: #58e2c2; /* Verde-azulado bem claro */
             font-size: 14px;
         }
 
         .btn-clear-img {
             padding: 4px 10px;
             font-size: 12px;
-            background-color: #e9ecef;
-            color: #333;
-            border: 1px solid #ced4da;
+            background-color: #2d2d2d;
+            color: #ffffff;
+            border: 1px solid #444444;
             border-radius: 5px;
             cursor: pointer;
         }
 
         .btn-clear-img:hover {
-            background-color: #dee2e6;
+            background-color: #3d3d3d;
         }
 
         .image-help {
             font-size: 12px;
-            color: #555;
+            color: #b0b0b0;
             margin-top: 8px;
             line-height: 1.4;
         }
@@ -199,8 +223,8 @@
             display: none;
             align-items: center;
             gap: 12px;
-            background-color: #fff;
-            border: 1px solid #e0e0e0;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
             border-radius: 8px;
             padding: 10px;
         }
@@ -210,12 +234,12 @@
             height: 68px;
             object-fit: cover;
             border-radius: 6px;
-            border: 1px solid #ddd;
+            border: 1px solid #444444;
         }
 
         .image-meta {
             font-size: 12px;
-            color: #333;
+            color: #f0f0f0;
             word-break: break-word;
         }
 
@@ -224,29 +248,31 @@
             padding: 5px 10px;
             font-size: 12px;
             font-weight: 600;
-            background-color: #137333;
-            color: #fff;
+            background-color: #2ea05b; /* Verde claro */
+            color: #ffffff;
             border: none;
             border-radius: 5px;
             cursor: pointer;
         }
 
         .btn-copy-img:hover {
-            background-color: #0b5123;
+            background-color: #3cb86e;
         }
 
         .api-key-group {
             margin-bottom: 20px;
             padding-top: 15px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #2d2d2d;
         }
 
         .api-key-group input {
             width: 100%;
             padding: 10px;
-            border: 1px solid #ccc;
+            border: 1px solid #444444;
             border-radius: 6px;
             font-size: 13px;
+            background-color: #1a1a1a;
+            color: #ffffff;
         }
 
         .button-group {
@@ -267,28 +293,29 @@
 
         .btn-primary {
             background-color: #10a37f;
-            color: white;
+            color: #ffffff;
         }
 
         .btn-primary:hover {
-            background-color: #0e8e6e;
+            background-color: #15b890;
         }
 
         .btn-secondary {
-            background-color: #6e6e80;
-            color: white;
+            background-color: #3e3e4a;
+            color: #ffffff;
         }
 
         .btn-secondary:hover {
-            background-color: #585867;
+            background-color: #4f4f5e;
         }
 
         #result-box {
             margin-top: 25px;
             padding: 15px;
             border-radius: 8px;
-            background-color: #f8f9fa;
-            border: 1px solid #e9ecef;
+            background-color: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            color: #f0f0f0;
             white-space: pre-wrap;
             display: none;
             font-size: 14px;
@@ -301,38 +328,40 @@
             width: 100%;
             max-width: 650px;
             padding: 15px;
-            border: 2px solid #ff4d4d;
+            border: 2px solid #ff6666; /* Vermelho claro suave */
             border-radius: 8px;
-            background-color: #fff0f0;
-            color: #d90000;
+            background-color: #2b1414; /* Fundo vinho/vermelho escuro discreto */
+            color: #ff9999; /* Texto em vermelho pastel bem claro */
             text-align: center;
             font-weight: 600;
             font-size: 14px;
-            box-shadow: 0 2px 10px rgba(217, 0, 0, 0.1);
+            box-shadow: 0 2px 12px rgba(255, 102, 102, 0.15);
         }
 
         .limit-info-box span {
             font-size: 16px;
             font-weight: 700;
+            color: #ffb3b3;
         }
 
         .btn-reset {
             margin-top: 8px;
             padding: 6px 12px;
             font-size: 12px;
-            background-color: #d90000;
-            color: white;
+            background-color: #ff4d4d; /* Vermelho claro */
+            color: #ffffff;
             border: none;
             border-radius: 4px;
             cursor: pointer;
+            font-weight: 600;
         }
 
         .btn-reset:hover {
-            background-color: #b30000;
+            background-color: #ff6666;
         }
 
         .linhas-proximas {
-            line-height: 1.1; /* Controla a proximidade (valores menores aproximam mais) */
+            line-height: 1.1;
         }
 
         /* aditivo imagem  */
@@ -340,8 +369,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px; /* Espaçamento de 15px entre o texto e a imagem */
-            color: #10a37f; /* Mantém o verde-azulado original */
+            gap: 15px;
+            color: #58e2c2; /* Verde-azulado claro */
             text-align: center;
             margin-top: 0;
             margin-bottom: 25px;
@@ -349,27 +378,44 @@
         }
 
         .imagem-titulo {
-            width: 40px; /* Ajuste a largura como preferir */
-            height: auto; /* Mantém a proporção da imagem sem distorcer */
+            width: 40px;
+            height: auto;
+            filter: brightness(1.1); /* Melhora visual no fundo escuro */
         }
 
         textarea {
             width: 100%;
-            height: 38px;      /* Altura exata para acomodar uma única linha de texto */
-            min-height: 38px;   /* Garante que não fique menor que isso */
-            max-height: 200px;  /* Limite máximo para não quebrar o layout da página */
-            padding: 8px 12px; /* Reduzido o padding vertical de 12px para 8px para alinhar o texto */
-            border: 1px solid #ccc;
+            height: 38px;
+            min-height: 38px;
+            max-height: 200px;
+            padding: 8px 12px;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            border: 1px solid #444444;
             border-radius: 8px;
-            resize: none;      /* Remove a barra de arrastar, mantendo fixo em uma linha */
+            resize: none;
             font-size: 15px;
             outline: none;
             transition: border-color 0.2s;
-            overflow: hidden;  /* Esconde barras de rolagem se o texto for comprido */
+            overflow: hidden;
         }
 
         textarea:focus {
-            border-color: #10a37f; /* verde-azulado */
+            border-color: #58e2c2; /* Verde-azulado claro no foco */
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #888888;
+        }
+
+        footer a {
+            color: #58e2c2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -387,11 +433,17 @@
     <div class="account-selector-box">
         <label for="account-select">Conta Ativa para Sessão:</label>
         <div class="account-row">
-            <select id="account-select">
+            <select id="account-select" onchange="verificarOpcaoNovaConta()">
                 <option value="bonilha.silvio@gmail.com">bonilha.silvio@gmail.com</option>
                 <option value="bmfiloinfo@gmail.com">bmfiloinfo@gmail.com</option>
+                <option value="__NEW_ACCOUNT__">+ Outro e-mail (digitar novo)...</option>
             </select>
             <button type="button" class="btn-select-account" onclick="ativarConta()">Selecionar</button>
+        </div>
+        <!-- Entrada para nova conta se selecionada a opção acima -->
+        <div id="new-account-row" class="new-account-input-row">
+            <label for="new-account-email">Digite o novo e-mail da conta GPT:</label>
+            <input type="email" id="new-account-email" placeholder="exemplo@email.com" autocomplete="off">
         </div>
         <div class="active-account-display">Conta atual em uso: <strong id="current-account-label">bonilha.silvio@gmail.com</strong></div>
     </div>
@@ -399,7 +451,6 @@
     <!-- Caixa de Entrada Principal -->
     <div class="input-group">
         <label for="user-prompt" translate="no" class="notranslate">Sua Pergunta / Solicitação: Dasein</label>
- 
         <textarea id="user-prompt" placeholder="Digite aqui o que você deseja perguntar ao ChatGPT..."></textarea>
     </div>
 
@@ -466,7 +517,7 @@
             <label for="image-file">Imagem para anexar no ChatGPT (opcional / comandos de foto):</label>
             <button type="button" class="btn-clear-img" onclick="limparImagem()">Remover imagem</button>
         </div>
-        <input type="file" id="image-file" accept="image/*">
+        <input type="file" id="image-file" accept="image/*" style="color: #ffffff;">
 
         <div id="image-preview-wrap" class="image-preview-wrap">
             <img id="image-preview-thumb" alt="Prévia da imagem selecionada">
@@ -500,10 +551,7 @@
     const textarea = document.getElementById('user-prompt');
 
     textarea.addEventListener('input', function() {
-        // Reseta a altura para o mínimo para recalcular corretamente caso o usuário apague texto
         this.style.height = '38px';
-        
-        // Define a nova altura baseada no tamanho do conteúdo interno (scrollHeight)
         this.style.height = this.scrollHeight + 'px';
     });
 </script>
@@ -520,22 +568,92 @@
         '/cleanup /sdudioquality'
     ];
 
+    function obterContasCadastradas() {
+        var contasSalvas = localStorage.getItem('chatGPT_contasLista');
+        if (!contasSalvas) {
+            var padrao = ['bonilha.silvio@gmail.com', 'bmfiloinfo@gmail.com'];
+            localStorage.setItem('chatGPT_contasLista', JSON.stringify(padrao));
+            return padrao;
+        }
+        try {
+            return JSON.parse(contasSalvas);
+        } catch(e) {
+            return ['bonilha.silvio@gmail.com', 'bmfiloinfo@gmail.com'];
+        }
+    }
+
+    function salvarNovaConta(novoEmail) {
+        var contas = obterContasCadastradas();
+        if (contas.indexOf(novoEmail) === -1) {
+            contas.push(novoEmail);
+            localStorage.setItem('chatGPT_contasLista', JSON.stringify(contas));
+        }
+    }
+
     function obterContaAtual() {
         var conta = localStorage.getItem('chatGPT_activeAccount');
-        if (!conta) {
-            conta = 'bonilha.silvio@gmail.com';
+        var contas = obterContasCadastradas();
+        if (!conta || contas.indexOf(conta) === -1) {
+            conta = contas[0] || 'bonilha.silvio@gmail.com';
             localStorage.setItem('chatGPT_activeAccount', conta);
         }
         return conta;
     }
 
+    function verificarOpcaoNovaConta() {
+        var select = document.getElementById('account-select');
+        var inputRow = document.getElementById('new-account-row');
+        if (select.value === '__NEW_ACCOUNT__') {
+            inputRow.style.display = 'flex';
+            document.getElementById('new-account-email').focus();
+        } else {
+            inputRow.style.display = 'none';
+        }
+    }
+
     function ativarConta() {
         var select = document.getElementById('account-select');
+        var inputEmail = document.getElementById('new-account-email');
         var contaEscolhida = select.value;
+
+        if (contaEscolhida === '__NEW_ACCOUNT__') {
+            var novoEmail = inputEmail.value.trim();
+            if (!novoEmail || !novoEmail.includes('@')) {
+                alert('Por favor, digite um endereço de e-mail válido.');
+                return;
+            }
+            salvarNovaConta(novoEmail);
+            contaEscolhida = novoEmail;
+            inputEmail.value = '';
+            document.getElementById('new-account-row').style.display = 'none';
+        }
+
         localStorage.setItem('chatGPT_activeAccount', contaEscolhida);
         
+        atualizarSelectContas(contaEscolhida);
         atualizarInterfaceConta();
         alert('Conta alterada com sucesso para: ' + contaEscolhida);
+    }
+
+    function atualizarSelectContas(contaAtiva) {
+        var select = document.getElementById('account-select');
+        var contas = obterContasCadastradas();
+        
+        // Limpar opções, preservando apenas o botão de adicionar no final
+        select.innerHTML = '';
+        contas.forEach(function(email) {
+            var opt = document.createElement('option');
+            opt.value = email;
+            opt.textContent = email;
+            select.appendChild(opt);
+        });
+
+        var optNew = document.createElement('option');
+        optNew.value = '__NEW_ACCOUNT__';
+        optNew.textContent = '+ Outro e-mail (digitar novo)...';
+        select.appendChild(optNew);
+
+        select.value = contaAtiva;
     }
 
     function atualizarInterfaceConta() {
@@ -735,6 +853,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        var contaInicial = obterContaAtual();
+        atualizarSelectContas(contaInicial);
         atualizarInterfaceConta();
 
         var inputFile = document.getElementById('image-file');
@@ -746,9 +866,10 @@
         }
     });
 </script>
+
 <footer>
     <p>
-        <center><small> prof. Silvio Bonilha</small><br />
+        <center><small>prof. Silvio Bonilha</small><br />
         <a href="https://creativecommons.org" target="_blank" rel="license noopener noreferrer">
             <img alt="Licença Creative Commons" style="border-width:0" src="by-nc-nd.png" width="88" height="31" />
         </a>
