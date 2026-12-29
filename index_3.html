@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="icone32.ico">
+    <title>Busca no Chat GPT</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000; /* Fundo totalmente preto */
+            color: #ffffff; /* Caracteres brancos */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #121212; /* Preto acinzentado suave para o container */
+            border: 1px solid #2d2d2d;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+        }
+
+        /* Seção de Seleção de Conta na Parte Superior */
+        .account-selector-box {
+            background-color: #16261b; /* Verde bem escuro de fundo */
+            border: 1px solid #3c8253; /* Borda verde bem clara */
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .account-selector-box label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a3e6b8; /* Verde pastel bem claro */
+            margin-bottom: 0;
+        }
+
+        .account-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-row select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #4a9e67;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .btn-select-account {
+            padding: 8px 14px;
+            background-color: #2ea05b; /* Verde claro vibrante para contraste */
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-select-account:hover {
+            background-color: #3cb86e;
+        }
+
+        .active-account-display {
+            font-size: 12px;
+            color: #a3e6b8; /* Verde pastel claro */
+            font-style: italic;
+        }
+
+        h1 {
+            color: #58e2c2; /* Verde-azulado pastel bem claro */
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #e0e0e0; /* Branco suave */
+        }
+
+        .options-title {
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 12px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option-card:hover {
+            background-color: #262626;
+            border-color: #58e2c2; /* Destaque em verde-azulado claro */
+        }
+
+        .option-card input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #58e2c2; /* Verde-azulado claro */
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-label {
+            font-size: 14px;
+            color: #f0f0f0;
+            cursor: pointer;
+        }
+
+        /* Caixa de Anexo de Imagem */
+        .image-upload-box {
+            border: 1px dashed #58e2c2; /* Tracejado verde-azulado claro */
+            background-color: #0f1c18; /* Fundo escuro levemente esverdeado */
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 25px;
+        }
+
+        .image-upload-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .image-upload-header label {
+            margin-bottom: 0;
+            color: #58e2c2; /* Verde-azulado bem claro */
+            font-size: 14px;
+        }
+
+        .btn-clear-img {
+            padding: 4px 10px;
+            font-size: 12px;
+            background-color: #2d2d2d;
+            color: #ffffff;
+            border: 1px solid #444444;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-clear-img:hover {
+            background-color: #3d3d3d;
+        }
+
+        .image-help {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .image-preview-wrap {
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .image-preview-wrap img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #444444;
+        }
+
+        .image-meta {
+            font-size: 12px;
+            color: #f0f0f0;
+            word-break: break-word;
+        }
+
+        .btn-copy-img {
+            margin-top: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #2ea05b; /* Verde claro */
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-copy-img:hover {
+            background-color: #3cb86e;
+        }
+
+        .api-key-group {
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #2d2d2d;
+        }
+
+        .api-key-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444444;
+            border-radius: 6px;
+            font-size: 13px;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button.btn-primary, button.btn-secondary {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #10a37f;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #15b890;
+        }
+
+        .btn-secondary {
+            background-color: #3e3e4a;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4f4f5e;
+        }
+
+        #result-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            color: #f0f0f0;
+            white-space: pre-wrap;
+            display: none;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Caixa de Informação do Limite na parte inferior */
+        .limit-info-box {
+            margin-top: 25px;
+            width: 100%;
+            max-width: 650px;
+            padding: 15px;
+            border: 2px solid #ff6666; /* Vermelho claro suave */
+            border-radius: 8px;
+            background-color: #2b1414; /* Fundo vinho/vermelho escuro discreto */
+            color: #ff9999; /* Texto em vermelho pastel bem claro */
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 12px rgba(255, 102, 102, 0.15);
+        }
+
+        .limit-info-box span {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffb3b3;
+        }
+
+        .btn-reset {
+            margin-top: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            background-color: #ff4d4d; /* Vermelho claro */
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-reset:hover {
+            background-color: #ff6666;
+        }
+
+        .linhas-proximas {
+            line-height: 1.1;
+        }
+
+        /* aditivo imagem  */
+        h1.titulo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #58e2c2; /* Verde-azulado claro */
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .imagem-titulo {
+            width: 40px;
+            height: auto;
+            filter: brightness(1.1); /* Melhora visual no fundo escuro */
+        }
+
+        textarea {
+            width: 100%;
+            height: 38px;
+            min-height: 38px;
+            max-height: 200px;
+            padding: 8px 12px;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            resize: none;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            overflow: hidden;
+        }
+
+        textarea:focus {
+            border-color: #58e2c2; /* Verde-azulado claro no foco */
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #888888;
+        }
+
+        footer a {
+            color: #58e2c2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+  
+<div class="container">
+    <p class="linhas-proximas">
+        <h1 class="titulo-container">
+            <span>Busca no Chat GPT</span>
+            <img src="img2-300py.png" alt="Logo" class="imagem-titulo">
+        </h1>
+    </p>
+
+    <!-- Seção de Seleção de Conta na Parte Superior -->
+    <div class="account-selector-box">
+        <label for="account-select">Conta Ativa para Sessão:</label>
+        <div class="account-row">
+            <select id="account-select">
+                <option value="bonilha.silvio@gmail.com">bonilha.silvio@gmail.com</option>
+                <option value="bmfiloinfo@gmail.com">bmfiloinfo@gmail.com</option>
+            </select>
+            <button type="button" class="btn-select-account" onclick="ativarConta()">Selecionar</button>
+        </div>
+        <div class="active-account-display">Conta atual em uso: <strong id="current-account-label">bonilha.silvio@gmail.com</strong></div>
+    </div>
+
+    <!-- Caixa de Entrada Principal -->
+    <div class="input-group">
+        <label for="user-prompt" translate="no" class="notranslate">Sua Pergunta / Solicitação: Dasein</label>
+        <textarea id="user-prompt" placeholder="Digite aqui o que você deseja perguntar ao ChatGPT..."></textarea>
+    </div>
+
+    <!-- Opções de Configuração Prévia -->
+    <div class="options-title">Configurações prévias / Modo de Resposta:</div>
+    <div class="options-grid">
+        <label class="option-card">
+            <input type="radio" name="preset" value="Nenhum" checked>
+            <span class="option-label">Padrão (Sem preset)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/thandwrittennotes">
+            <span class="option-label">/thandwrittennotes (Notas manuscritas)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/visualizelearning">
+            <span class="option-label">/visualizelearning (Aprendizado visual)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/stickynotes">
+            <span class="option-label">/stickynotes (Notas de bloco/Lembretes)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/explainlikeim5">
+            <span class="option-label">/explainlikeim5 (Explicar de forma simples)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/summary">
+            <span class="option-label">/summary (Resumo em tópicos)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/stepbystep">
+            <span class="option-label">/stepbystep (Guia passo a passo)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/identifyloock">
+            <span class="option-label">/identifyloock (Correção do rosto)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/sdudioquality">
+            <span class="option-label">/sdudioquality (Melhorar a qualidade da foto)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/upscale">
+            <span class="option-label">/upscale (Ajustar a escala)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/cleanup">
+            <span class="option-label">/cleanup (Remover o fundo da imagem)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/poseonly">
+            <span class="option-label">/poseonly (Ajustar a pose)</span>
+        </label>
+        <label class="option-card">
+            <input type="radio" name="preset" value="/cleanup /sdudioquality">
+            <span class="option-label">/cleanup /sdudioquality (Limpar fundo e dar qualidade)</span>
+        </label>
+    </div>
+
+    <!-- Anexo de Imagem para Comandos Visuais -->
+    <div class="image-upload-box">
+        <div class="image-upload-header">
+            <label for="image-file">Imagem para anexar no ChatGPT (opcional / comandos de foto):</label>
+            <button type="button" class="btn-clear-img" onclick="limparImagem()">Remover imagem</button>
+        </div>
+        <input type="file" id="image-file" accept="image/*" style="color: #ffffff;">
+
+        <div id="image-preview-wrap" class="image-preview-wrap">
+            <img id="image-preview-thumb" alt="Prévia da imagem selecionada">
+            <div class="image-meta">
+                <div><strong id="image-file-name"></strong></div>
+                <div id="image-file-info"></div>
+                <button type="button" class="btn-copy-img" onclick="copiarImagemParaClipboard()">Copiar imagem (Ctrl+V)</button>
+            </div>
+        </div>
+
+        <div class="image-help">
+            Ao abrir o ChatGPT Web com uma imagem selecionada, o script tenta copiar a imagem para a área de transferência para você colar com <strong>Ctrl+V</strong> (ou anexar pelo botão <strong>+</strong> caso o navegador bloqueie a cópia automática).
+        </div>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="button-group">
+        <button type="button" class="btn-primary" onclick="buscarNoChatGPTWeb()">Abrir no ChatGPT Web</button>
+    </div>
+</div>
+
+<!-- Caixa inferior com informação do limite de busca em vermelho -->
+<div class="limit-info-box">
+    ⚠️ <strong>Informação de Limite:</strong> O plano gratuito do ChatGPT possui limite dinâmico de mensagens diárias.<br>
+    Saldo do limite estimado de buscas nesta sessão (<span id="account-quota-label">bonilha.silvio@gmail.com</span>): <span id="saldo-limite">10</span> / 10 buscas.
+    <br>
+    <button type="button" class="btn-reset" onclick="reiniciarSaldo()">Reiniciar Saldo</button>
+</div>
+
+<script>
+    const textarea = document.getElementById('user-prompt');
+
+    textarea.addEventListener('input', function() {
+        this.style.height = '38px';
+        this.style.height = this.scrollHeight + 'px';
+    });
+</script>
+
+<script>
+    var LIMITE_MAXIMO = 10;
+    var imagemSelecionadaFile = null;
+    var COMANDOS_DE_IMAGEM = [
+        '/identifyloock',
+        '/sdudioquality',
+        '/upscale',
+        '/cleanup',
+        '/poseonly',
+        '/cleanup /sdudioquality'
+    ];
+
+    function obterContaAtual() {
+        var conta = localStorage.getItem('chatGPT_activeAccount');
+        if (!conta) {
+            conta = 'bonilha.silvio@gmail.com';
+            localStorage.setItem('chatGPT_activeAccount', conta);
+        }
+        return conta;
+    }
+
+    function ativarConta() {
+        var select = document.getElementById('account-select');
+        var contaEscolhida = select.value;
+        localStorage.setItem('chatGPT_activeAccount', contaEscolhida);
+        
+        atualizarInterfaceConta();
+        alert('Conta alterada com sucesso para: ' + contaEscolhida);
+    }
+
+    function atualizarInterfaceConta() {
+        var contaAtual = obterContaAtual();
+        var select = document.getElementById('account-select');
+        if (select) {
+            select.value = contaAtual;
+        }
+        var labelAtual = document.getElementById('current-account-label');
+        if (labelAtual) {
+            labelAtual.textContent = contaAtual;
+        }
+        var labelQuota = document.getElementById('account-quota-label');
+        if (labelQuota) {
+            labelQuota.textContent = contaAtual;
+        }
+        atualizarExibicaoSaldo();
+    }
+
+    function obterSaldoAtual() {
+        var contaAtual = obterContaAtual();
+        var chaveStorage = 'saldoBuscaChatGPT_' + contaAtual;
+        var saldoSalvo = localStorage.getItem(chaveStorage);
+        if (saldoSalvo === null) {
+            localStorage.setItem(chaveStorage, LIMITE_MAXIMO);
+            return LIMITE_MAXIMO;
+        }
+        return parseInt(saldoSalvo, 10);
+    }
+
+    function atualizarExibicaoSaldo() {
+        var saldo = obterSaldoAtual();
+        var elSpan = document.getElementById('saldo-limite');
+        if (elSpan) {
+            elSpan.textContent = saldo;
+        }
+    }
+
+    function descontarBusca() {
+        var contaAtual = obterContaAtual();
+        var chaveStorage = 'saldoBuscaChatGPT_' + contaAtual;
+        var saldo = obterSaldoAtual();
+        if (saldo > 0) {
+            saldo--;
+            localStorage.setItem(chaveStorage, saldo);
+            atualizarExibicaoSaldo();
+        }
+    }
+
+    function reiniciarSaldo() {
+        var contaAtual = obterContaAtual();
+        var chaveStorage = 'saldoBuscaChatGPT_' + contaAtual;
+        localStorage.setItem(chaveStorage, LIMITE_MAXIMO);
+        atualizarExibicaoSaldo();
+    }
+
+    function atualizarPreviaImagem(file) {
+        var previewWrap = document.getElementById('image-preview-wrap');
+        var thumb = document.getElementById('image-preview-thumb');
+        var fileNameEl = document.getElementById('image-file-name');
+        var fileInfoEl = document.getElementById('image-file-info');
+
+        if (!file) {
+            imagemSelecionadaFile = null;
+            previewWrap.style.display = 'none';
+            thumb.removeAttribute('src');
+            fileNameEl.textContent = '';
+            fileInfoEl.textContent = '';
+            return;
+        }
+
+        imagemSelecionadaFile = file;
+        var tamanhoKB = (file.size / 1024).toFixed(1);
+        fileNameEl.textContent = file.name;
+        fileInfoEl.textContent = (file.type || 'imagem') + ' • ' + tamanhoKB + ' KB';
+
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            thumb.src = e.target.result;
+            previewWrap.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function limparImagem() {
+        var inputFile = document.getElementById('image-file');
+        if (inputFile) {
+            inputFile.value = '';
+        }
+        atualizarPreviaImagem(null);
+    }
+
+    function converterArquivoParaPngBlob(file) {
+        return new Promise(function(resolve, reject) {
+            if (file.type === 'image/png') {
+                resolve(file);
+                return;
+            }
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function() {
+                var canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || img.width;
+                canvas.height = img.naturalHeight || img.height;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(function(blob) {
+                    if (blob) {
+                        resolve(blob);
+                    } else {
+                        reject(new Error('Falha ao converter imagem para PNG.'));
+                    }
+                }, 'image/png');
+            };
+            img.onerror = function() {
+                URL.revokeObjectURL(url);
+                reject(new Error('Não foi possível carregar a imagem para conversão.'));
+            };
+            img.src = url;
+        });
+    }
+
+    async function copiarImagemParaClipboard(mostrarAlertaSucesso) {
+        if (!imagemSelecionadaFile) {
+            alert('Nenhuma imagem foi selecionada.');
+            return false;
+        }
+
+        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+            return false;
+        }
+
+        try {
+            var pngBlob = await converterArquivoParaPngBlob(imagemSelecionadaFile);
+            await navigator.clipboard.write([
+                new ClipboardItem({ 'image/png': pngBlob })
+            ]);
+            if (mostrarAlertaSucesso) {
+                alert('Imagem copiada para a área de transferência! Agora basta colar com Ctrl+V no ChatGPT.');
+            }
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function getPromptFormatado() {
+        var prompt = document.getElementById('user-prompt').value.trim();
+        var selectedOption = document.querySelector('input[name="preset"]:checked').value;
+        var exigeImagem = COMANDOS_DE_IMAGEM.indexOf(selectedOption) !== -1;
+
+        if (!prompt && !exigeImagem) {
+            alert('Por favor, digite uma pergunta no campo acima.');
+            return null;
+        }
+
+        if (exigeImagem && !imagemSelecionadaFile) {
+            var continuarSemImagem = confirm('Você selecionou o comando "' + selectedOption + '", que costuma exigir uma imagem. Deseja abrir o ChatGPT Web mesmo assim sem selecionar uma imagem aqui?');
+            if (!continuarSemImagem) {
+                return null;
+            }
+        }
+
+        var saldo = obterSaldoAtual();
+        if (saldo <= 0) {
+            alert('Você atingiu o limite estimado de buscas para esta conta nesta sessão. Clique em "Reiniciar Saldo" caso deseje continuar.');
+            return null;
+        }
+
+        if (selectedOption !== "Nenhum") {
+            return prompt ? (selectedOption + " " + prompt) : selectedOption;
+        }
+        return prompt;
+    }
+
+    async function buscarNoChatGPTWeb() {
+        var fullPrompt = getPromptFormatado();
+        if (!fullPrompt) return;
+
+        var copiouImagem = false;
+        if (imagemSelecionadaFile) {
+            copiouImagem = await copiarImagemParaClipboard(false);
+        }
+
+        descontarBusca();
+        var url = 'https://chatgpt.com/?q=' + encodeURIComponent(fullPrompt);
+        window.open(url, '_blank');
+
+        if (imagemSelecionadaFile) {
+            if (copiouImagem) {
+                alert('ChatGPT aberto! A imagem "' + imagemSelecionadaFile.name + '" foi copiada para a área de transferência: cole no chat com Ctrl+V.');
+            } else {
+                alert('ChatGPT aberto! Seu navegador bloqueou a cópia automática da imagem; anexe "' + imagemSelecionadaFile.name + '" pelo botão de anexo (+) no ChatGPT.');
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        atualizarInterfaceConta();
+
+        var inputFile = document.getElementById('image-file');
+        if (inputFile) {
+            inputFile.addEventListener('change', function(e) {
+                var arquivo = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+                atualizarPreviaImagem(arquivo);
+            });
+        }
+    });
+</script>
+
+<footer>
+    <p>
+        <center><small>prof. Silvio Bonilha</small><br />
+        <a href="https://creativecommons.org" target="_blank" rel="license noopener noreferrer">
+            <img alt="Licença Creative Commons" style="border-width:0" src="by-nc-nd.png" width="88" height="31" />
+        </a>
+        <br />
+        <small>Este conteúdo está sob uma licença <a href="https://creativecommons.org" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a>.</small></center>
+    </p>
+</footer>
+
+</body>
+</html>
